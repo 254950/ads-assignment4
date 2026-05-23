@@ -1,28 +1,35 @@
 public class Experiment {
 
     public void runTraversals(Graph g) {
-        long startBFS = System.nanoTime();
+
+        System.out.println("BFS:");
         g.bfs(0);
-        long endBFS = System.nanoTime();
-        long bfsTime = endBFS - startBFS;
-        long startDFS = System.nanoTime();
+
+        System.out.println("DFS:");
         g.dfs(0);
-        long endDFS = System.nanoTime();
-        long dfsTime = endDFS - startDFS;
-        System.out.println("BFS Time: " + bfsTime + " ns");
-        System.out.println("DFS Time: " + dfsTime + " ns");
+
+        System.out.println("Dijkstra:");
+        g.dijkstra(0);
     }
 
     public void runMultipleTests() {
-        int[] sizes = {10, 30, 100};
-        for (int size : sizes) {
+
+        for (int size = 5; size <= 10; size++) {
+
             Graph g = new Graph();
+
             for (int i = 0; i < size; i++) {
                 g.addVertex(new Vertex(i));
             }
+
             for (int i = 0; i < size - 1; i++) {
-                g.addEdge(i, i + 1);
+                g.addEdge(
+                        new Vertex(i),
+                        new Vertex(i + 1),
+                        1
+                );
             }
+
             System.out.println("\nGraph with " + size + " vertices");
             runTraversals(g);
         }

@@ -134,12 +134,26 @@ One challenge was implementing DFS recursion and managing visited vertices corre
 
 ## Screenshots
 
+![img.png](docs/screenshots/img.png)
+![img_2.png](docs/screenshots/img_2.png)
+![img_1.png](docs/screenshots/img_1.png)
+![img_3.png](docs/screenshots/img_3.png)
 ![img.png](img.png)
-![img_2.png](img_2.png)
-![img_1.png](img_1.png)
-![img_3.png](img_3.png)
 
 ## Graph Diagram
 
 The diagram below shows the structure of the graph used for BFS and DFS traversal.
 ![img_4.png](img_4.png)
+
+
+## Bonus Task – Dijkstra's Algorithm
+
+This bonus task extends the graph implementation by adding weighted edges and implementing Dijkstra’s shortest path algorithm.
+
+Changes made:
+- Added weight field to Edge class
+- Updated graph structure to support weighted edges
+- Implemented dijkstra(int start) method
+- Calculated shortest distance from a starting vertex to all other vertices
+
+The algorithm uses adjacency lists, visited nodes, and distance calculations to determine the shortest path.

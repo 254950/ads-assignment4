@@ -1,32 +1,27 @@
 public class Main {
 
     public static void main(String[] args) {
+
         Graph graph = new Graph();
-        for (int i = 0; i < 10; i++) {
+
+        for (int i = 0; i < 5; i++) {
             graph.addVertex(new Vertex(i));
         }
 
+        graph.addEdge(new Vertex(0), new Vertex(1), 4);
+        graph.addEdge(new Vertex(0), new Vertex(2), 2);
+        graph.addEdge(new Vertex(1), new Vertex(2), 5);
+        graph.addEdge(new Vertex(1), new Vertex(3), 10);
+        graph.addEdge(new Vertex(2), new Vertex(4), 3);
+        graph.addEdge(new Vertex(4), new Vertex(3), 4);
 
-        graph.addEdge(0, 1);
-        graph.addEdge(0, 2);
-        graph.addEdge(1, 3);
-        graph.addEdge(2, 4);
-        graph.addEdge(3, 5);
-        graph.addEdge(4, 6);
-        graph.addEdge(5, 7);
-        graph.addEdge(6, 8);
-        graph.addEdge(7, 9);
-
-
+        System.out.println("Graph:");
         graph.printGraph();
 
-
         graph.bfs(0);
+
         graph.dfs(0);
 
-
-        Experiment experiment = new Experiment();
-        experiment.runMultipleTests();
-        experiment.printResults();
+        graph.dijkstra(0);
     }
 }
